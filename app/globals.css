@@ -1,0 +1,4 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+*{box-sizing:border-box}body{margin:0;background:#f7f8f1;color:#17231b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}.safe-bottom{padding-bottom:max(1rem,env(safe-area-inset-bottom))}.progress-shine{background:linear-gradient(90deg,#9ed339,#c9f25f)}.input{width:100%;border-radius:1rem;border:1px solid rgb(23 35 27/.12);background:#fff;padding:.875rem 1rem;outline:none}.input:focus{border-color:#24523b;box-shadow:0 0 0 3px rgb(201 242 95/.35)}
