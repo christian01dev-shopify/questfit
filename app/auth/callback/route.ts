@@ -1,0 +1,4 @@
+import {NextResponse,type NextRequest} from "next/server";
+import {createServerClient,type CookieOptions} from "@supabase/ssr";
+
+export async function GET(request:NextRequest){const url=new URL(request.url),code=url.searchParams.get("code"),next=url.searchParams.get("next")||"/",key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;let response=NextResponse.redirect(new URL(next,request.url));if(code&&process.env.NEXT_PUBLIC_SUPABASE_URL&&key){const client=createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL,key,{cookies:{getAll:()=>request.cookies.getAll(),setAll:(cookies:{name:string;value:string;options:CookieOptions}[])=>cookies.forEach(({name,value,options})=>response.cookies.set(name,value,options))}});const {error}=await client.auth.exchangeCodeForSession(code);if(error)response=NextResponse.redirect(new URL(`/?authError=${encodeURIComponent(error.message)}`,request.url))}return response}
